@@ -221,3 +221,45 @@ test("links and junctions that lead out of the folder are not followed", () => {
     outside.cleanup();
   }
 });
+test("SECURITY.md: an unrelated https link is not a contact", () => {
+  const cases = {
+    "See https://semver.org for versions.\n": "fail",
+    "Report at https://github.com/demo/app/security/advisories/new\n": "pass",
+    "Vulnerability reports: https://demo.example/disclose\n": "pass",
+    "Write to [us](mailto:team@example.com).\n": "pass",
+    "Our report form: https://demo.example/form\n": "pass",
+  };
+  for (const [text, status] of Object.entries(cases)) {
+    const p = project({ "SECURITY.md": `# Security\n\n${text}` });
+    try {
+      assert.equal(checkSecurityMd(p.dir).status, status, text);
+    } finally {
+      p.cleanup();
+    }
+  }
+});
+
+test("lockfiles: pyproject.toml without Poetry, PDM or uv, and a Cargo library without Cargo.lock", () => {
+  const plain = project({ "pyproject.toml": "[project]\nname = \"demo\"\n" });
+  const poetry = project({ "pyproject.toml": "[tool.poetry]\nname = \"demo\"\n" });
+  const req = project({ "pyproject.toml": "[tool.uv]\ndev-dependencies = []\n", "requirements.txt": "demo==1.0\n" });
+  const cargo = project({ "Cargo.toml": "[package]\nname = \"demo\"\n" });
+  try {
+    assert.equal(checkLockfiles(plain.dir).status, "n/a");
+    assert.equal(checkLockfiles(poetry.dir).status, "fail");
+    assert.equal(checkLockfiles(req.dir).status, "pass");
+    assert.equal(checkLockfiles(cargo.dir).status, "absent");
+  } finally {
+    plain.cleanup();
+    poetry.cleanup();
+    req.cleanup();
+    cargo.cleanup();
+  }
+});
+
+test("evidence source holds no literal invisible or direction characters", () => {
+  for (const f of ["src/evidence.js", "src/cli.js", "src/sbom.js", "src/securitytxt.js", "src/stamp.js", "src/report.js", "src/docs.js"]) {
+    const text = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/, f);
+  }
+});

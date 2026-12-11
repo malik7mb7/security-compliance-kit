@@ -55,7 +55,7 @@ function readJson(path, what) {
     throw new Error(`Cannot read the ${what} ${printable(path)}: ${e.code ?? e.message}`);
   }
   try {
-    return JSON.parse(text.replace(/^﻿/, ""));
+    return JSON.parse(text.replace(/^\uFEFF/, ""));
   } catch {
     throw new Error(`The ${what} ${printable(path)} is not valid JSON.`);
   }

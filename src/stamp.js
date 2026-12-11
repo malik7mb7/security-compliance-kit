@@ -83,8 +83,12 @@ export function stamp(content, path) {
   return `${kind === "hash" ? `# ${STAMP_NAME} sha256:${hash}` : `<!-- ${STAMP_NAME} sha256:${hash} -->`}\n${content}`;
 }
 
-/** True when text carries an exact stamp and the rest of the text still has that hash. */
-export function isUnchangedStamped(text, path = "") {
+/** The text as the kit wrote it: Windows line endings and a leading byte order mark (added by Git or an editor) removed. */
+const asWritten = (text) => String(text).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+
+/** True when text carries an exact stamp and the rest of the text still has that hash. Line endings do not matter. */
+export function isUnchangedStamped(raw, path = "") {
+  const text = asWritten(raw);
   if (stampKind(path) === "json") return unchangedJson(text);
   const nl = text.indexOf("\n");
   if (nl === -1) return false;
@@ -105,7 +109,7 @@ export function planWrite(full, content, { force = false } = {}) {
   if (force) return "write";
   if (st.size > MAX_COMPARE) return "conflict";
   const existing = readFileSync(full, "utf8");
-  if (existing === content) return "unchanged";
+  if (existing === content || asWritten(existing) === asWritten(content)) return "unchanged";
   return isUnchangedStamped(existing, full) ? "write" : "conflict";
 }
 

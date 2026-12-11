@@ -1125,7 +1125,7 @@
       },
       "do": {
         "en": "Publish /.well-known/security.txt with a monitored contact and an Expires date less than a year ahead, and renew it before it expires.",
-        "ar": "انشر الملف ‎/.well-known/security.txt مع جهة اتصال مراقَبة وتاريخ انتهاء أقل من سنة، وجدّده قبل انتهائه."
+        "ar": "انشر الملف \u200e/.well-known/security.txt مع جهة اتصال مراقَبة وتاريخ انتهاء أقل من سنة، وجدّده قبل انتهائه."
       },
       "evidence": {
         "en": "The security.txt file in the project or site folder, valid and not expired.",

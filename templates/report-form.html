@@ -14,41 +14,41 @@ button{font:inherit;padding:.6rem 1.4rem;margin-top:1rem}
 </style>
 </head>
 <body>
-<h1>الإبلاغ عن ثغرة أمنية <span class="en">Report a vulnerability</span></h1>
+<h1>الإبلاغ عن ثغرة أمنية <span class="en" lang="en" dir="ltr">Report a vulnerability</span></h1>
 <p>نرحّب ببلاغك وفق <a href="{{policyUrl}}">سياسة الإفصاح عن الثغرات</a>. لا ترسل بيانات شخصية لغيرك، ولا تنشر التفاصيل قبل أن نتفق معك.</p>
-<p class="en">We welcome your report under our <a href="{{policyUrl}}">vulnerability disclosure policy</a>. Do not send other people's personal data, and do not publish details before we agree with you.</p>
-{{^formAction}}<p class="note">يفتح هذا النموذج برنامج البريد لديك ويرسل البلاغ إلى {{contact.email}}. ويمكنك الكتابة إلى العنوان مباشرة. <span class="en">This form opens your email program and sends the report to {{contact.email}}. You can also write to that address directly.</span></p>
+<p class="en" lang="en" dir="ltr">We welcome your report under our <a href="{{policyUrl}}">vulnerability disclosure policy</a>. Do not send other people's personal data, and do not publish details before we agree with you.</p>
+{{^formAction}}<p class="note">يفتح هذا النموذج برنامج البريد لديك ويرسل البلاغ إلى {{contact.email}}. ويمكنك الكتابة إلى العنوان مباشرة. <span class="en" lang="en" dir="ltr">This form opens your email program and sends the report to {{contact.email}}. You can also write to that address directly.</span></p>
 {{/formAction}}<form method="post" {{#formAction}}action="{{formAction}}"{{/formAction}}{{^formAction}}action="mailto:{{contact.email}}" enctype="text/plain"{{/formAction}} accept-charset="utf-8">
 <fieldset>
-<legend>بياناتك <span class="en">About you</span></legend>
-<label for="name">الاسم أو الاسم المستعار (اختياري) <span class="en">Name or handle (optional)</span></label>
+<legend>بياناتك <span class="en" lang="en" dir="ltr">About you</span></legend>
+<label for="name">الاسم أو الاسم المستعار (اختياري) <span class="en" lang="en" dir="ltr">Name or handle (optional)</span></label>
 <input id="name" name="name" autocomplete="name" maxlength="200">
-<label for="email">البريد الإلكتروني للتواصل <span class="en">Email to reach you</span></label>
+<label for="email">البريد الإلكتروني للتواصل <span class="en" lang="en" dir="ltr">Email to reach you</span></label>
 <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
 </fieldset>
 <fieldset>
-<legend>الثغرة <span class="en">The vulnerability</span></legend>
-<label for="asset">المنتج أو الخدمة أو الرابط المتأثر، والإصدار <span class="en">Affected product, service or URL, and version</span></label>
+<legend>الثغرة <span class="en" lang="en" dir="ltr">The vulnerability</span></legend>
+<label for="asset">المنتج أو الخدمة أو الرابط المتأثر، والإصدار <span class="en" lang="en" dir="ltr">Affected product, service or URL, and version</span></label>
 <input id="asset" name="asset" required maxlength="500">
-<label for="type">نوع الثغرة (اختياري، مثل CWE أو فئة OWASP) <span class="en">Type (optional, such as a CWE or OWASP category)</span></label>
+<label for="type">نوع الثغرة (اختياري، مثل CWE أو فئة OWASP) <span class="en" lang="en" dir="ltr">Type (optional, such as a CWE or OWASP category)</span></label>
 <input id="type" name="type" maxlength="200">
-<label for="description">الوصف <span class="en">Description</span></label>
+<label for="description">الوصف <span class="en" lang="en" dir="ltr">Description</span></label>
 <textarea id="description" name="description" rows="6" required maxlength="10000"></textarea>
-<label for="steps">خطوات إعادة الحدوث <span class="en">Steps to reproduce</span></label>
+<label for="steps">خطوات إعادة الحدوث <span class="en" lang="en" dir="ltr">Steps to reproduce</span></label>
 <textarea id="steps" name="steps" rows="6" required maxlength="10000"></textarea>
-<label for="impact">الأثر المحتمل <span class="en">Possible impact</span></label>
+<label for="impact">الأثر المحتمل <span class="en" lang="en" dir="ltr">Possible impact</span></label>
 <textarea id="impact" name="impact" rows="3" maxlength="5000"></textarea>
-<label for="found">تاريخ الاكتشاف ووقته <span class="en">Date and time found</span></label>
+<label for="found">تاريخ الاكتشاف ووقته <span class="en" lang="en" dir="ltr">Date and time found</span></label>
 <input id="found" name="found" type="datetime-local">
-<label for="fix">اقتراح للحل (اختياري) <span class="en">Suggested fix (optional)</span></label>
+<label for="fix">اقتراح للحل (اختياري) <span class="en" lang="en" dir="ltr">Suggested fix (optional)</span></label>
 <textarea id="fix" name="fix" rows="3" maxlength="5000"></textarea>
 </fieldset>
 <fieldset>
-<label class="check"><input type="checkbox" name="rules" value="yes" required>أؤكد أنني التزمت بقواعد الاختبار في السياسة. <span class="en">I confirm that I followed the testing rules in the policy.</span></label>
-<label class="check"><input type="checkbox" name="credit" value="yes">أوافق على ذكر اسمي في النشرة الأمنية. <span class="en">You may credit me in the security advisory.</span></label>
+<label class="check"><input type="checkbox" name="rules" value="yes" required>أؤكد أنني التزمت بقواعد الاختبار في السياسة. <span class="en" lang="en" dir="ltr">I confirm that I followed the testing rules in the policy.</span></label>
+<label class="check"><input type="checkbox" name="credit" value="yes">أوافق على ذكر اسمي في النشرة الأمنية. <span class="en" lang="en" dir="ltr">You may credit me in the security advisory.</span></label>
 </fieldset>
-<p>سنرسل لك رقم متابعة. ويمكنك إرسال الإثباتات (لقطات الشاشة وغيرها) بعد ردنا. <span class="en">We will send you a tracking number. You can send proof such as screenshots after we reply.</span></p>
-<button type="submit">إرسال البلاغ <span lang="en">Send report</span></button>
+<p>سنرسل لك رقم متابعة. ويمكنك إرسال الإثباتات (لقطات الشاشة وغيرها) بعد ردنا. <span class="en" lang="en" dir="ltr">We will send you a tracking number. You can send proof such as screenshots after we reply.</span></p>
+<button type="submit">إرسال البلاغ <span class="en" lang="en" dir="ltr">Send report</span></button>
 </form>
 </body>
 </html>

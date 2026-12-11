@@ -184,7 +184,7 @@ const readJson = (path) => {
   }
   if (size > MAX_LOCK) throw new Error(`${path} is larger than ${MAX_LOCK / 1024 / 1024} MiB.`);
   try {
-    return JSON.parse(readFileSync(path, "utf8").replace(/^﻿/, ""));
+    return JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
   } catch (e) {
     throw new Error(`Cannot read ${path}: ${e instanceof SyntaxError ? "not valid JSON" : e.code ?? e.message}`);
   }

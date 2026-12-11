@@ -115,3 +115,9 @@ test("corrected mappings from the review are in place", () => {
   assert.equal(refLabel("cis-v8.1", "16", "ar"), "CIS 16 (خارج IG1)");
   assert.equal(refLabel("cis-v8.1", "4"), "CIS 4");
 });
+test("\"all\" and inherited names are not scopes a user can give", () => {
+  for (const bad of ["all", "constructor", "__proto__", "toString"]) assert.throws(() => checkScopes([bad]), /Unknown scope/, bad);
+  assert.throws(() => checkScopes(["moon"]), (e) => /Use: website, /.test(e.message) && !/\ball\b/.test(e.message));
+  assert.throws(() => checkFrameworks(["constructor"]), /Unknown framework/);
+  assert.deepEqual(checkScopes(["website"]), ["website"]);
+});

@@ -48,15 +48,21 @@ export function checkProfile(input) {
   if (p.scope !== undefined && !(p.scope && Array.isArray(p.scope.en) && Array.isArray(p.scope.ar) && p.scope.en.length && p.scope.ar.length)) {
     errors.push('"scope" needs "en" and "ar" lists of what is in scope, such as the website and the apps.');
   }
-  try {
-    checkScopes(p.situation ?? []);
-  } catch (e) {
-    errors.push(e.message);
+  if (p.situation !== undefined && !Array.isArray(p.situation)) errors.push('"situation" must be a list, such as ["website"].');
+  else {
+    try {
+      checkScopes(p.situation ?? []);
+    } catch (e) {
+      errors.push(e.message);
+    }
   }
-  try {
-    checkFrameworks(p.frameworks ?? []);
-  } catch (e) {
-    errors.push(e.message);
+  if (p.frameworks !== undefined && !Array.isArray(p.frameworks)) errors.push('"frameworks" must be a list, such as ["nca-ecc-2024"].');
+  else {
+    try {
+      checkFrameworks(p.frameworks ?? []);
+    } catch (e) {
+      errors.push(e.message);
+    }
   }
   const t = { ...TIMELINE_DEFAULTS, ...(p.timelines ?? {}) };
   for (const [k, v] of Object.entries(t)) {

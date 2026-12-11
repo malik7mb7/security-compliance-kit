@@ -160,3 +160,43 @@ test("a document path cannot leave the output folder", () => {
     p.cleanup();
   }
 });
+
+test("drafts checked out with Windows line endings are still the kit's own", () => {
+  const p = project({});
+  try {
+    const docs = buildDocuments(PROFILE, { now: NOW });
+    writeDocuments(p.dir, docs);
+    const vdp = "policies/vulnerability-disclosure-policy.en.md";
+    const full = join(p.dir, vdp);
+    writeFileSync(full, readFileSync(full, "utf8").replace(/\n/g, "\r\n"));
+    const again = writeDocuments(p.dir, docs);
+    assert.deepEqual(again.newFiles, []);
+    assert.ok(again.unchanged.includes(vdp) || again.written.includes(vdp));
+    const later = writeDocuments(p.dir, buildDocuments(PROFILE, { now: new Date("2027-01-15T00:00:00Z") }));
+    assert.ok(later.written.includes(vdp));
+    assert.deepEqual(later.newFiles, []);
+    // A byte order mark added by an editor does not count as a change either.
+    writeFileSync(full, `\uFEFF${readFileSync(full, "utf8")}`);
+    assert.deepEqual(writeDocuments(p.dir, docs).newFiles, []);
+  } finally {
+    p.cleanup();
+  }
+});
+
+test("situation and frameworks must be lists", () => {
+  const s = checkProfile({ ...PROFILE, situation: "website" }).errors.join("\n");
+  assert.match(s, /"situation" must be a list, such as \["website"\]/);
+  assert.doesNotMatch(s, /Unknown scope: w/);
+  const f = checkProfile({ ...PROFILE, frameworks: 5 }).errors.join("\n");
+  assert.match(f, /"frameworks" must be a list/);
+  assert.doesNotMatch(f, /not iterable/);
+});
+
+test("report form: every English part carries lang=\"en\"", () => {
+  const html = readFileSync(new URL("../templates/report-form.html", import.meta.url), "utf8");
+  for (const m of html.matchAll(/<[a-z]+ [^>]*class="[^"]*\ben\b[^"]*"[^>]*>/g)) {
+    assert.match(m[0], /lang="en"/, m[0]);
+    assert.match(m[0], /dir="ltr"/, m[0]);
+  }
+  for (const m of html.matchAll(/<[a-z]+ [^>]*lang="en"[^>]*>/g)) assert.match(m[0], /class="[^"]*\ben\b/, m[0]);
+});

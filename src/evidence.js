@@ -81,7 +81,15 @@ function readSmall(dir, full, max = MAX_TEXT) {
 
 const result = (id, status, en, ar, details = []) => ({ id, status, en, ar, details });
 
-/** SECURITY.md in the root, .github/ or docs/, with a contact (an email address or an https link). */
+// A contact in SECURITY.md: an email address, a mailto: link, or an https link whose line or address is about reporting.
+const EMAIL_IN_TEXT = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+const REPORT_WORDS = /security|report|advisor|vulnerab|disclos/i;
+function hasContact(text) {
+  if (EMAIL_IN_TEXT.test(text)) return true;
+  return text.split(/\r?\n/).some((line) => /https:\/\/\S+/.test(line) && REPORT_WORDS.test(line));
+}
+
+/** SECURITY.md in the root, .github/ or docs/, with a contact (an email address, or an https link for reports). */
 export function checkSecurityMd(dir) {
   for (const sub of ["", ".github", "docs"]) {
     const names = listDir(dir, sub);
@@ -91,7 +99,7 @@ export function checkSecurityMd(dir) {
     const where = sub ? `${sub}/${name}` : name;
     const bytes = readSmall(dir, join(dir, sub, name));
     const text = bytes ? bytes.toString("utf8") : "";
-    if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https:\/\/\S+/.test(text)) {
+    if (hasContact(text)) {
       return result("security-md", "pass", `${where} found, with a contact.`, `وُجد ${where} وفيه جهة اتصال.`, [where]);
     }
     return result("security-md", "fail", `${where} found, but it has no email address or https link to report to.`, `وُجد ${where} لكن ليس فيه بريد إلكتروني أو رابط https للإبلاغ.`, [where]);
@@ -133,7 +141,7 @@ export function checkSecurityTxt(dir, { now, path } = {}) {
     return result("security-txt", "pass", `${rel} is valid and expires on ${v.expires}.`, `${rel} صالح وينتهي في ${v.expires}.`, details);
   }
   if (path) return result("security-txt", "absent", `${path} was not found.`, `لم يوجد ${path}.`);
-  return result("security-txt", "absent", "No security.txt in .well-known/ or the usual web root folders. If your server publishes it another way, say so in the answers file.", "لا يوجد security.txt في ‎.well-known/ ولا في مجلدات الموقع المعتادة. وإن كان الخادم ينشره بطريقة أخرى فاذكر ذلك في ملف الإجابات.");
+  return result("security-txt", "absent", "No security.txt in .well-known/ or the usual web root folders. If your server publishes it another way, say so in the answers file.", "لا يوجد security.txt في \u200E.well-known/ ولا في مجلدات الموقع المعتادة. وإن كان الخادم ينشره بطريقة أخرى فاذكر ذلك في ملف الإجابات.");
 }
 
 const SBOM_NAME = /(^|[._-])(s?bom|cdx|cyclonedx|spdx)([._-][^/]*)?\.json$/i;
@@ -149,7 +157,7 @@ export function checkSbom(dir) {
       const bytes = readSmall(dir, full, MAX_JSON);
       let json = null;
       try {
-        json = bytes ? JSON.parse(bytes.toString("utf8").replace(/^﻿/, "")) : null;
+        json = bytes ? JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, "")) : null;
       } catch {
         // not JSON: not an SBOM
       }
@@ -167,16 +175,27 @@ const LOCKS = [
   { manifest: "package.json", locks: ["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb"], needs: (dir) => hasNpmDeps(dir) },
   { manifest: "composer.json", locks: ["composer.lock"], needs: (dir) => hasComposerDeps(dir) },
   { manifest: "Pipfile", locks: ["Pipfile.lock"] },
-  { manifest: "pyproject.toml", locks: ["poetry.lock", "uv.lock", "pdm.lock"] },
+  // setuptools and hatch projects have no lockfile by design; only Poetry, PDM and uv write one.
+  { manifest: "pyproject.toml", locks: ["poetry.lock", "uv.lock", "pdm.lock", "requirements.txt"], needs: (dir) => usesPythonLocker(dir) },
   { manifest: "Gemfile", locks: ["Gemfile.lock"] },
   { manifest: "go.mod", locks: ["go.sum"] },
-  { manifest: "Cargo.toml", locks: ["Cargo.lock"] },
+  // A Rust library does not commit Cargo.lock, so a missing one is "no evidence", not a gap.
+  { manifest: "Cargo.toml", locks: ["Cargo.lock"], optional: true },
 ];
+
+function usesPythonLocker(dir) {
+  try {
+    const bytes = readSmall(dir, join(dir, "pyproject.toml"));
+    return bytes ? /^\s*\[tool\.(poetry|pdm|uv)[\].]/m.test(bytes.toString("utf8")) : true;
+  } catch {
+    return true; // cannot tell, so expect a lockfile
+  }
+}
 
 function jsonDeps(dir, file, keys) {
   try {
     const bytes = readSmall(dir, join(dir, file));
-    const json = bytes ? JSON.parse(bytes.toString("utf8").replace(/^﻿/, "")) : {};
+    const json = bytes ? JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, "")) : {};
     return keys.some((k) => json[k] && typeof json[k] === "object" && Object.keys(json[k]).filter((n) => file !== "composer.json" || !/^(php|ext-.+|lib-.+)$/i.test(n)).length > 0);
   } catch {
     return true; // cannot tell, so expect a lockfile
@@ -189,14 +208,19 @@ const hasComposerDeps = (dir) => jsonDeps(dir, "composer.json", ["require", "req
 export function checkLockfiles(dir) {
   const found = [];
   const missing = [];
+  const optional = [];
   for (const l of LOCKS) {
     if (!isFile(dir, join(dir, l.manifest))) continue;
     if (l.needs && !l.needs(dir)) continue;
     const lock = l.locks.find((f) => isFile(dir, join(dir, f)));
     if (lock) found.push(`${l.manifest} -> ${lock}`);
+    else if (l.optional) optional.push(l.manifest);
     else missing.push(l.manifest);
   }
   if (missing.length) return result("lockfile", "fail", `No lockfile for: ${missing.join(", ")}.`, `لا يوجد ملف قفل لـ: ${missing.join("، ")}.`, [...found, ...missing.map((m) => `${m} -> (none)`)]);
+  if (optional.length) {
+    return result("lockfile", "absent", `No lockfile for: ${optional.join(", ")}. A library does not need one; an application should commit it.`, `لا يوجد ملف قفل لـ: ${optional.join("، ")}. لا تحتاج المكتبة إليه، أما التطبيق فينبغي أن يحفظه في المستودع.`, [...found, ...optional.map((m) => `${m} -> (none)`)]);
+  }
   if (found.length) return result("lockfile", "pass", `Lockfile found for every manifest (${found.length}).`, `يوجد ملف قفل لكل ملف تعريف حزم (${found.length}).`, found);
   return result("lockfile", "n/a", "No package manifest with dependencies in the folder.", "لا يوجد في المجلد ملف تعريف حزم فيه اعتماديات.");
 }
@@ -205,17 +229,17 @@ export function checkLockfiles(dir) {
 export function checkGitignore(dir) {
   const path = join(dir, ".gitignore");
   if (!isFile(dir, path)) {
-    if (!existsSync(join(dir, ".git"))) return result("gitignore-secrets", "n/a", "Not a git repository and no .gitignore.", "ليس مستودع git ولا يوجد ‎.gitignore.");
-    return result("gitignore-secrets", "fail", "No .gitignore in the repository.", "لا يوجد ‎.gitignore في المستودع.");
+    if (!existsSync(join(dir, ".git"))) return result("gitignore-secrets", "n/a", "Not a git repository and no .gitignore.", "ليس مستودع git ولا يوجد \u200E.gitignore.");
+    return result("gitignore-secrets", "fail", "No .gitignore in the repository.", "لا يوجد \u200E.gitignore في المستودع.");
   }
   const bytes = readSmall(dir, path);
   const rules = (bytes ? bytes.toString("utf8") : "").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#") && !l.startsWith("!"));
   const clean = rules.map((r) => r.replace(/^\/|^\*\*\//, ""));
   const env = clean.some((r) => /^\.env(\*|\.\*)?$/.test(r) || r === "*.env");
   const keys = clean.some((r) => /^\*\.(pem|key)$/.test(r));
-  if (env && keys) return result("gitignore-secrets", "pass", ".gitignore ignores .env files and private keys.", "يتجاهل ‎.gitignore ملفات ‎.env والمفاتيح الخاصة.");
+  if (env && keys) return result("gitignore-secrets", "pass", ".gitignore ignores .env files and private keys.", "يتجاهل \u200E.gitignore ملفات \u200E.env والمفاتيح الخاصة.");
   const lack = [!env && ".env", !keys && "*.pem / *.key"].filter(Boolean);
-  return result("gitignore-secrets", "fail", `.gitignore has no rule for: ${lack.join(", ")}.`, `لا توجد في ‎.gitignore قاعدة لـ: ${lack.join("، ")}.`);
+  return result("gitignore-secrets", "fail", `.gitignore has no rule for: ${lack.join(", ")}.`, `لا توجد في \u200E.gitignore قاعدة لـ: ${lack.join("، ")}.`);
 }
 
 /**

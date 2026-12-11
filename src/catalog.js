@@ -59,8 +59,9 @@ export function checkFrameworks(ids) {
 }
 
 export function checkScopes(scopes) {
-  const known = loadCatalog().scopes;
-  for (const s of scopes) if (!known[s]) throw new Error(`Unknown scope: ${s}. Use: ${Object.keys(known).join(", ")}`);
+  // "all" marks items for every business; it is not a situation a user chooses.
+  const choices = Object.keys(loadCatalog().scopes).filter((s) => s !== "all");
+  for (const s of scopes) if (!choices.includes(s)) throw new Error(`Unknown scope: ${s}. Use: ${choices.join(", ")}`);
   return scopes;
 }
 

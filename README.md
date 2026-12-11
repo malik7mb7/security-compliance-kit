@@ -427,10 +427,10 @@ The automatic checks are:
 
 | Check | What it looks for |
 |---|---|
-| `security-md` | `SECURITY.md` in the folder, `.github/` or `docs/`, with an email address or https link. |
+| `security-md` | `SECURITY.md` in the folder, `.github/` or `docs/`, with an email address, or an https link on a line or address about reporting (`security`, `report`, `advisories`, `vulnerability`, `disclosure`). Any other link does not count as a contact. |
 | `security-txt` | `security.txt` in `.well-known/` or the usual web root folders, valid against RFC 9116 and not expired. |
 | `sbom` | A CycloneDX or SPDX JSON SBOM in the folder, `sbom/`, `docs/`, `dist/` or `release/`. |
-| `lockfile` | A lockfile next to each package manifest (npm, Composer, Python, Ruby, Go, Rust). |
+| `lockfile` | A lockfile next to each package manifest (npm, Composer, Python, Ruby, Go, Rust). A `pyproject.toml` needs one only when it uses Poetry, PDM or uv (`requirements.txt` also counts). A `Cargo.toml` without `Cargo.lock` is reported as not found rather than as a gap, because a library does not commit one. |
 | `gitignore-secrets` | `.gitignore` rules for `.env` files and private keys. |
 | `tracked-secret-names` | Files tracked by git whose names look like secrets (names only), read from the `.git/index` file. Git is not run. A split index is reported as "not checked". |
 | `dependency-updates` | Dependabot or Renovate configuration. |
@@ -698,7 +698,7 @@ Use `--fail-on-gap` in a CI job to stop a build when a gap or a contradiction ap
 - **No compliance or certification claims.** Reports list what was checked and what was found. They never say that an organisation is compliant, certified, or that any law, regulation or standard is met. Self-declared answers are labelled as not verified.
 - **Not legal advice.** Mapping a checklist item to a control identifier is the tool's interpretation, not an official one. Always read the official document for the exact requirement.
 - **No publishing without review.** Every generated document is a draft. Fill in the brackets, change it to match how you really work, and have it reviewed by a lawyer before you publish it or rely on it.
-- **No overwriting your files.** Every Markdown, HTML and text file the tool writes starts with a stamp line that holds a SHA-256 hash of the rest of the file: `<!-- security-compliance-kit sha256:<64 hex> -->` in Markdown and HTML, `# security-compliance-kit sha256:<64 hex>` in `security.txt`. JSON keeps the hash inside the document: a `metadata.properties` entry named `security-compliance-kit:sha256` in an SBOM, or a top-level `kitStamp` object in a JSON report. CSV files have no stamp. An existing file is replaced only if it is still exactly as the tool wrote it. A file you changed, or any file the tool did not write (even one that mentions the tool's name), is not replaced. `docs` writes the new draft next to it as `<name>.new` and keeps your filled-in asset inventory. `checklist --out`, `sbom --out` and `check --out` stop with exit code 1, and report "is already up to date" when the file already holds the same content. `--force` replaces the file.
+- **No overwriting your files.** Every Markdown, HTML and text file the tool writes starts with a stamp line that holds a SHA-256 hash of the rest of the file: `<!-- security-compliance-kit sha256:<64 hex> -->` in Markdown and HTML, `# security-compliance-kit sha256:<64 hex>` in `security.txt`. JSON keeps the hash inside the document: a `metadata.properties` entry named `security-compliance-kit:sha256` in an SBOM, or a top-level `kitStamp` object in a JSON report. CSV files have no stamp. An existing file is replaced only if it is still exactly as the tool wrote it. A file you changed, or any file the tool did not write (even one that mentions the tool's name), is not replaced. `docs` writes the new draft next to it as `<name>.new` and keeps your filled-in asset inventory. `checklist --out`, `sbom --out` and `check --out` stop with exit code 1, and report "is already up to date" when the file already holds the same content. `--force` replaces the file. Windows line endings and a byte order mark, which Git or an editor may add, do not count as a change. To keep the drafts byte for byte as written, you can add `* -text` to a `.gitattributes` file in the output folder.
 - **No writing to secret files.** An output file whose name looks like a secrets file, such as `.env`, `*.pem` or `*.key`, is always refused, even with `--force`, and is never read.
 - **No programs are run.** The tool does not run git or any other program. Tracked file names are read from the `.git/index` file, and the checks do not follow links or junctions that lead outside the checked folder.
 
@@ -747,7 +747,7 @@ The vulnerability disclosure policy also says that the promise not to take legal
 
 ولا تتصل الأداة بالشبكة، ولا تفتح أي ملف يشبه اسمه ملفات الأسرار مثل ‎.env أو ‎*.key، بل تكتفي باسمه، ولا تكتب في ملف بهذا الاسم ولو مع ‎--force. ولا تشغّل الأداة git ولا أي برنامج آخر، ولا يلزم تثبيت git؛ إذ تقرأ أسماء الملفات المتتبَّعة من ملف ‎.git/index مباشرة، لأن تشغيل git في مجلد يتحكم فيه غيرك قد يشغّل برامج مذكورة في ‎.git/config. ولا تتبع الفحوص الروابط أو نقاط الوصل التي تقود إلى خارج المجلد المفحوص.
 
-ويبدأ كل ملف Markdown أو HTML أو نصي تكتبه الأداة بسطر ختم فيه بصمة SHA-256 لبقية الملف، وتُحفظ البصمة في ملفات JSON داخل المستند نفسه، أما ملفات CSV فلا ختم فيها. ولا تستبدل الأداة ملفاً قائماً إلا إذا بقي كما كتبته تماماً؛ فإن كنت غيّرته أو لم تكتبه الأداة، كتب الأمر docs المسودة الجديدة بجانبه باسم ‎<الاسم>.new وترك ملفك كما هو، وأبقى جدول جرد الأصول الذي ملأته، ورفضت الأوامر checklist وsbom وcheck مع ‎--out استبداله ما لم تستعمل ‎--force.
+ويبدأ كل ملف Markdown أو HTML أو نصي تكتبه الأداة بسطر ختم فيه بصمة SHA-256 لبقية الملف، وتُحفظ البصمة في ملفات JSON داخل المستند نفسه، أما ملفات CSV فلا ختم فيها. ولا تستبدل الأداة ملفاً قائماً إلا إذا بقي كما كتبته تماماً؛ فإن كنت غيّرته أو لم تكتبه الأداة، كتب الأمر docs المسودة الجديدة بجانبه باسم ‎<الاسم>.new وترك ملفك كما هو، وأبقى جدول جرد الأصول الذي ملأته، ورفضت الأوامر checklist وsbom وcheck مع ‎--out استبداله ما لم تستعمل ‎--force. ولا تُعدّ نهايات الأسطر بصيغة ويندوز ولا علامة ترتيب البايتات في أول الملف تغييراً.
 
 ولا يقول التقرير إن المنشأة ممتثلة أو حاصلة على شهادة، وإنما يذكر ما فُحص وما وُجد. ولا تُعدّ حالة «وُجد دليل بفحص تلقائي» إلا نتيجة فحص تلقائي؛ أما ملف الدليل المذكور في الإجابة فلا يُفتح، فيبقى البند إقراراً ذاتياً بحالة «إقرار ذاتي، وملف الدليل موجود (لم يُفتح)». ولا يُقبل مجلد دليلاً، ولا مسار يقود إلى خارج المجلد المفحوص. وإذا خالفت الإجابة نتيجة الفحص التلقائي ظهر البند بحالة «الإجابة تخالف نتيجة الفحص التلقائي»، ويُنهي الخيار ‎--fail-on-gap الأمر بالرمز 3 عند وجود فجوة أو تعارض. وتُحذف محارف التحكم في اتجاه النص من قيم ملف التعريف وملف الإجابات، ولا تستطيع هذه القيم إضافة روابط أو صور أو تنسيق في مسودات Markdown. والوثائق الناتجة مسودات يجب مراجعتها وتعديلها وعرضها على محامٍ قبل نشرها، وهي ليست استشارة قانونية.
 
@@ -767,9 +767,9 @@ npm test
 
 ```text
 ...
-ℹ tests 96
+ℹ tests 105
 ℹ suites 0
-ℹ pass 96
+ℹ pass 105
 ℹ fail 0
 ...
 ```
@@ -782,7 +782,7 @@ npm run readme:check
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, and see [CHANGELOG.md](CHANGELOG.md) for changes between versions. To report a security problem in this tool, follow [SECURITY.md](SECURITY.md) and do not open a public issue.
+Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, and see [CHANGELOG.md](CHANGELOG.md) for changes between versions. CI runs the tests on Ubuntu, Windows and macOS with Node.js 22 and 24. To report a security problem in this tool, follow [SECURITY.md](SECURITY.md) and do not open a public issue.
 
 ## License
 

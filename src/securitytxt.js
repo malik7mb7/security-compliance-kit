@@ -60,7 +60,7 @@ function unwrapSigned(lines) {
  * Returns { fields: [{ name, key, value, line }], bad: [line numbers], signed, broken, trailing: [line numbers after the signature] }.
  */
 export function parseSecurityTxt(text) {
-  const raw = text.replace(/^﻿/, "").split(/\r?\n/);
+  const raw = text.replace(/^\uFEFF/, "").split(/\r?\n/);
   const { lines, offset, signed, broken, trailing = [] } = unwrapSigned(raw);
   const fields = [];
   const bad = [];
@@ -107,7 +107,7 @@ export function validateSecurityTxt(text, options = {}) {
   const err = (code, message, line) => errors.push({ code, message, ...(line ? { line } : {}) });
   const warn = (code, message, line) => warnings.push({ code, message, ...(line ? { line } : {}) });
 
-  if (text.startsWith("﻿")) warn("bom", "The file starts with a byte order mark. Save it as UTF-8 without BOM.");
+  if (text.startsWith("\uFEFF")) warn("bom", "The file starts with a byte order mark. Save it as UTF-8 without BOM.");
   const size = options.bytes ?? Buffer.byteLength(text, "utf8");
   if (size > LIMITS.bytes) warn("too-big", `The file is ${size} bytes. Researchers may not read files over 32 KiB.`);
   const lineCount = text.split(/\r?\n/).length;
