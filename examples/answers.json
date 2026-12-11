@@ -1,0 +1,14 @@
+{
+  "organisation": "Example Studio",
+  "assessedBy": "Managing director",
+  "date": "2026-12-01",
+  "scope": ["website", "software"],
+  "answers": {
+    "GOV-01": { "status": "yes", "evidence": "SECURITY.md", "note": "Signed policy kept in the office file." },
+    "GOV-02": { "status": "partial", "note": "Client contracts are listed; laws are not yet." },
+    "PRT-01": { "status": "yes", "note": "Multi-factor authentication is on for email and hosting." },
+    "PRT-08": { "status": "no", "note": "DMARC is not set up yet." },
+    "REC-01": { "status": "partial", "note": "Daily backups run; a restore has not been tested." },
+    "PRT-11": { "status": "na", "note": "No office network; staff use company laptops at home." }
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الإبلاغ عن ثغرة أمنية | Report a vulnerability - {{org.name.en}}</title>
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1b1b}
+fieldset{border:1px solid #c9c9c9;padding:1rem;margin:0 0 1rem}label{display:block;font-weight:600;margin:.8rem 0 .2rem}
+.en{display:block;font-weight:400;color:#444;direction:ltr;text-align:left}input,textarea,select{width:100%;padding:.5rem;font:inherit;box-sizing:border-box}
+input[type=checkbox]{width:auto;margin-inline-end:.4rem}.check{font-weight:400}.note{background:#fff7e0;border:1px solid #e0c060;padding:.6rem}
+button{font:inherit;padding:.6rem 1.4rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<h1>الإبلاغ عن ثغرة أمنية <span class="en">Report a vulnerability</span></h1>
+<p>نرحّب ببلاغك وفق <a href="{{policyUrl}}">سياسة الإفصاح عن الثغرات</a>. لا ترسل بيانات شخصية لغيرك، ولا تنشر التفاصيل قبل أن نتفق معك.</p>
+<p class="en">We welcome your report under our <a href="{{policyUrl}}">vulnerability disclosure policy</a>. Do not send other people's personal data, and do not publish details before we agree with you.</p>
+{{^formAction}}<p class="note">يفتح هذا النموذج برنامج البريد لديك ويرسل البلاغ إلى {{contact.email}}. ويمكنك الكتابة إلى العنوان مباشرة. <span class="en">This form opens your email program and sends the report to {{contact.email}}. You can also write to that address directly.</span></p>
+{{/formAction}}<form method="post" {{#formAction}}action="{{formAction}}"{{/formAction}}{{^formAction}}action="mailto:{{contact.email}}" enctype="text/plain"{{/formAction}} accept-charset="utf-8">
+<fieldset>
+<legend>بياناتك <span class="en">About you</span></legend>
+<label for="name">الاسم أو الاسم المستعار (اختياري) <span class="en">Name or handle (optional)</span></label>
+<input id="name" name="name" autocomplete="name" maxlength="200">
+<label for="email">البريد الإلكتروني للتواصل <span class="en">Email to reach you</span></label>
+<input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+</fieldset>
+<fieldset>
+<legend>الثغرة <span class="en">The vulnerability</span></legend>
+<label for="asset">المنتج أو الخدمة أو الرابط المتأثر، والإصدار <span class="en">Affected product, service or URL, and version</span></label>
+<input id="asset" name="asset" required maxlength="500">
+<label for="type">نوع الثغرة (اختياري، مثل CWE أو فئة OWASP) <span class="en">Type (optional, such as a CWE or OWASP category)</span></label>
+<input id="type" name="type" maxlength="200">
+<label for="description">الوصف <span class="en">Description</span></label>
+<textarea id="description" name="description" rows="6" required maxlength="10000"></textarea>
+<label for="steps">خطوات إعادة الحدوث <span class="en">Steps to reproduce</span></label>
+<textarea id="steps" name="steps" rows="6" required maxlength="10000"></textarea>
+<label for="impact">الأثر المحتمل <span class="en">Possible impact</span></label>
+<textarea id="impact" name="impact" rows="3" maxlength="5000"></textarea>
+<label for="found">تاريخ الاكتشاف ووقته <span class="en">Date and time found</span></label>
+<input id="found" name="found" type="datetime-local">
+<label for="fix">اقتراح للحل (اختياري) <span class="en">Suggested fix (optional)</span></label>
+<textarea id="fix" name="fix" rows="3" maxlength="5000"></textarea>
+</fieldset>
+<fieldset>
+<label class="check"><input type="checkbox" name="rules" value="yes" required>أؤكد أنني التزمت بقواعد الاختبار في السياسة. <span class="en">I confirm that I followed the testing rules in the policy.</span></label>
+<label class="check"><input type="checkbox" name="credit" value="yes">أوافق على ذكر اسمي في النشرة الأمنية. <span class="en">You may credit me in the security advisory.</span></label>
+</fieldset>
+<p>سنرسل لك رقم متابعة. ويمكنك إرسال الإثباتات (لقطات الشاشة وغيرها) بعد ردنا. <span class="en">We will send you a tracking number. You can send proof such as screenshots after we reply.</span></p>
+<button type="submit">إرسال البلاغ <span lang="en">Send report</span></button>
+</form>
+</body>
+</html>

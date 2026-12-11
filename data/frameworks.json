@@ -1,0 +1,241 @@
+{
+  "checked": "2026-12-11",
+  "frameworks": [
+    {
+      "id": "jo-ncsc-ctr-2023",
+      "short": "JO-CTR",
+      "name": {
+        "en": "Jordan NCSC: Cybersecurity standards and controls for entities contracting with ministries and government departments (2023)",
+        "ar": "المركز الوطني للأمن السيبراني: معايير وضوابط الأمن السيبراني للجهات المتعاقدة مع الوزارات والدوائر الحكومية (2023)"
+      },
+      "version": "2023 (Council decision No. 7, 9/8/2023)",
+      "url": "https://ncsc.jo/Ar/List/Laws_AR",
+      "binds": {
+        "en": "Any private company or sole proprietorship whose work for a Jordanian government body gives it access to government information.",
+        "ar": "أي شركة خاصة أو مؤسسة فردية يطّلع عملها مع جهة حكومية أردنية على معلومات حكومية أو ينقلها."
+      },
+      "reuse": {
+        "en": "No reuse terms stated. Only item numbers are used; the text is paraphrased.",
+        "ar": "لم تُذكر شروط لإعادة الاستخدام. تُستعمل أرقام البنود فقط، والنص بصياغة الأداة."
+      },
+      "depth": {
+        "en": "Item level (part 6(b) items 1-9, part 6(c) items 1-9).",
+        "ar": "على مستوى البند (الجزء 6/ب البنود 1-9، والجزء 6/ج البنود 1-9)."
+      },
+      "mapped": true
+    },
+    {
+      "id": "jo-ncf",
+      "short": "JO-NCF",
+      "name": {
+        "en": "Jordan National Cybersecurity Framework",
+        "ar": "الإطار الوطني الأردني للأمن السيبراني"
+      },
+      "version": "as published on ncsc.jo (read 2026-12-11)",
+      "url": "https://ncsc.jo/Ar/List/national_cybersecurity_framwork",
+      "binds": {
+        "en": "The framework says it applies to private and government entities. In 2025 it was applied to government and critical infrastructure bodies first. When it binds a small private business was not confirmed.",
+        "ar": "يذكر الإطار أنه يشمل الجهات الخاصة والحكومية، وطُبّق في 2025 على الجهات الحكومية والبنى التحتية الحرجة أولاً. ولم يتأكد متى يُلزم المنشآت الخاصة الصغيرة."
+      },
+      "reuse": {
+        "en": "No reuse terms stated. Only capability names are used.",
+        "ar": "لم تُذكر شروط لإعادة الاستخدام. تُستعمل أسماء القدرات فقط."
+      },
+      "depth": {
+        "en": "Main capability level only. This mapping is the kit's own interpretation.",
+        "ar": "على مستوى القدرات الرئيسية فقط، وهذا الربط اجتهاد من الأداة."
+      },
+      "mapped": true
+    },
+    {
+      "id": "nca-ecc-2024",
+      "short": "ECC",
+      "name": {
+        "en": "Saudi NCA Essential Cybersecurity Controls (ECC-2:2024)",
+        "ar": "الضوابط الأساسية للأمن السيبراني (ECC-2:2024) - الهيئة الوطنية للأمن السيبراني"
+      },
+      "version": "ECC-2:2024",
+      "url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+      "binds": {
+        "en": "Saudi government bodies and private entities that own, operate or host critical national infrastructure. Others are encouraged to use it.",
+        "ar": "الجهات الحكومية السعودية وجهات القطاع الخاص التي تملك بنى تحتية وطنية حساسة أو تشغّلها أو تستضيفها. والجهات الأخرى مشجَّعة على الاستفادة منها."
+      },
+      "reuse": {
+        "en": "No reuse terms stated. Only subdomain numbers and names are used. The Arabic text is the binding one.",
+        "ar": "لم تُذكر شروط لإعادة الاستخدام. تُستعمل أرقام المكونات الفرعية وأسماؤها فقط، والنص العربي هو المعتمد."
+      },
+      "depth": {
+        "en": "Subdomain level (1-1 to 4-2), not individual controls.",
+        "ar": "على مستوى المكون الفرعي (1-1 إلى 4-2)، لا على مستوى الضابط."
+      },
+      "mapped": true
+    },
+    {
+      "id": "nca-cgesp-2019",
+      "short": "CGESP",
+      "name": {
+        "en": "Saudi NCA Cybersecurity Guidelines for E-commerce Service Providers (CGESP-1:2019)",
+        "ar": "الإرشادات السيبرانية لمقدمي خدمات التجارة الإلكترونية (CGESP-1:2019) - الهيئة الوطنية للأمن السيبراني"
+      },
+      "version": "CGESP-1:2019",
+      "url": "https://nca.gov.sa/en/regulatory-documents/guidelines-list/cgec/",
+      "binds": {
+        "en": "Guidance for small and medium and home-office online sellers. Not mandatory.",
+        "ar": "إرشادات للمنشآت الصغيرة والمتوسطة والمكاتب المنزلية التي تبيع عبر الإنترنت، وليست إلزامية."
+      },
+      "reuse": {
+        "en": "No reuse terms stated. Only guideline numbers and short names are used.",
+        "ar": "لم تُذكر شروط لإعادة الاستخدام. تُستعمل أرقام الإرشادات وأسماؤها المختصرة فقط."
+      },
+      "depth": {
+        "en": "Guideline level.",
+        "ar": "على مستوى الإرشاد."
+      },
+      "mapped": true
+    },
+    {
+      "id": "nist-csf-2.0",
+      "short": "CSF",
+      "name": {
+        "en": "NIST Cybersecurity Framework 2.0, Small Business Quick-Start Guide (SP 1300)",
+        "ar": "إطار NIST للأمن السيبراني 2.0 - دليل البدء السريع للمنشآت الصغيرة (SP 1300)"
+      },
+      "version": "CSF 2.0 / SP 1300 (February 2024)",
+      "url": "https://csrc.nist.gov/pubs/sp/1300/final",
+      "binds": {
+        "en": "Voluntary.",
+        "ar": "طوعي."
+      },
+      "reuse": {
+        "en": "US government work. Outcome IDs as printed in SP 1300.",
+        "ar": "عمل حكومي أمريكي. معرّفات النتائج كما وردت في SP 1300."
+      },
+      "depth": {
+        "en": "Outcome (subcategory) IDs used in SP 1300.",
+        "ar": "معرّفات النتائج الواردة في SP 1300."
+      },
+      "mapped": true
+    },
+    {
+      "id": "cis-v8.1",
+      "short": "CIS",
+      "name": {
+        "en": "CIS Critical Security Controls v8.1 (Implementation Group 1 as the baseline)",
+        "ar": "ضوابط CIS الحرجة للأمن الإصدار 8.1 (مجموعة التطبيق الأولى IG1 أساساً)"
+      },
+      "version": "v8.1",
+      "url": "https://www.cisecurity.org/controls/implementation-groups/ig1",
+      "binds": {
+        "en": "Voluntary.",
+        "ar": "طوعي."
+      },
+      "reuse": {
+        "en": "CIS Controls are licensed CC BY-NC-ND 4.0. Only control numbers are used.",
+        "ar": "ضوابط CIS مرخّصة بـ CC BY-NC-ND 4.0. تُستعمل أرقام الضوابط فقط."
+      },
+      "depth": {
+        "en": "Control level (1-18). Safeguard numbers are not mapped; check the IG1 safeguards in the CIS document. Control 16 has no IG1 safeguards and is marked \"beyond IG1\".",
+        "ar": "على مستوى الضابط (1-18). لم تُربط أرقام الإجراءات (Safeguards)؛ راجع إجراءات IG1 في وثيقة CIS. والضابط 16 ليس فيه إجراءات من IG1 فوُسم بأنه «خارج IG1»."
+      },
+      "mapped": true,
+      "refNotes": {
+        "16": {
+          "en": "beyond IG1",
+          "ar": "خارج IG1"
+        }
+      }
+    },
+    {
+      "id": "asvs-5.0",
+      "short": "ASVS",
+      "name": {
+        "en": "OWASP Application Security Verification Standard 5.0.0, Level 1",
+        "ar": "معيار OWASP للتحقق من أمن التطبيقات ASVS 5.0.0، المستوى الأول"
+      },
+      "version": "5.0.0 (30 May 2025)",
+      "url": "https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en",
+      "binds": {
+        "en": "Voluntary. OWASP does not certify anyone.",
+        "ar": "طوعي، وOWASP لا تمنح شهادات لأحد."
+      },
+      "reuse": {
+        "en": "CC BY-SA 4.0. Only chapter numbers are used; nothing is copied.",
+        "ar": "CC BY-SA 4.0. تُستعمل أرقام الفصول فقط ولا يُنسخ شيء."
+      },
+      "depth": {
+        "en": "Chapter level (V1-V17). Check the Level 1 requirements in each chapter.",
+        "ar": "على مستوى الفصل (V1-V17). راجع متطلبات المستوى الأول في كل فصل."
+      },
+      "mapped": true
+    },
+    {
+      "id": "eu-cra",
+      "short": "CRA",
+      "name": {
+        "en": "EU Cyber Resilience Act, Regulation (EU) 2024/2847",
+        "ar": "قانون المرونة السيبرانية الأوروبي، اللائحة (EU) 2024/2847"
+      },
+      "version": "2024/2847; reporting since 11 Sep 2026, the rest from 11 Dec 2027",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+      "binds": {
+        "en": "Manufacturers of hardware and software products sold on the EU market. Ask a lawyer whether your product is in scope.",
+        "ar": "مصنّعو منتجات الأجهزة والبرمجيات التي تُطرح في سوق الاتحاد الأوروبي. اسأل محامياً إن كان منتجك مشمولاً."
+      },
+      "reuse": {
+        "en": "EU law. Point numbers only; text paraphrased.",
+        "ar": "تشريع أوروبي. أرقام البنود فقط، والنص بصياغة الأداة."
+      },
+      "depth": {
+        "en": "Annex I Part II points (1)-(8), Article 13(17) and Article 14.",
+        "ar": "الملحق الأول الجزء الثاني البنود (1)-(8)، والمادة 13(17)، والمادة 14."
+      },
+      "mapped": true
+    },
+    {
+      "id": "uae-ia",
+      "short": "UAE-IA",
+      "name": {
+        "en": "UAE Information Assurance Standard",
+        "ar": "معيار ضمان أمن المعلومات في دولة الإمارات"
+      },
+      "version": "v2.1 (November 2025, from secondary sources)",
+      "url": "https://csc.gov.ae/",
+      "binds": {
+        "en": "Government bodies and critical information infrastructure, according to secondary sources. Not confirmed from an official source.",
+        "ar": "الجهات الحكومية والبنى التحتية الحرجة للمعلومات حسب مصادر ثانوية، ولم يُتحقق من ذلك من مصدر رسمي."
+      },
+      "reuse": {
+        "en": "Not checked.",
+        "ar": "لم يُفحص."
+      },
+      "depth": {
+        "en": "Not mapped in v0.1.",
+        "ar": "غير مربوط في الإصدار 0.1."
+      },
+      "mapped": false
+    },
+    {
+      "id": "qa-nia",
+      "short": "QA-NIA",
+      "name": {
+        "en": "Qatar National Information Assurance Standard (NCSA)",
+        "ar": "المعيار الوطني لضمان أمن المعلومات في قطر (الوكالة الوطنية للأمن السيبراني)"
+      },
+      "version": "not confirmed",
+      "url": "https://www.ncsa.gov.qa/",
+      "binds": {
+        "en": "Government and critical sectors; certification through auditors accredited by the NCSA. For SMEs, QDB and the NCSA published a cybersecurity manual (2024).",
+        "ar": "الجهات الحكومية والقطاعات الحيوية، مع شهادة عبر مدققين تعتمدهم الوكالة. وللمنشآت الصغيرة والمتوسطة أصدر بنك قطر للتنمية مع الوكالة دليلاً للأمن السيبراني (2024)."
+      },
+      "reuse": {
+        "en": "Not checked.",
+        "ar": "لم يُفحص."
+      },
+      "depth": {
+        "en": "Not mapped in v0.1.",
+        "ar": "غير مربوط في الإصدار 0.1."
+      },
+      "mapped": false
+    }
+  ]
+}

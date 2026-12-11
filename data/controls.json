@@ -1,0 +1,1517 @@
+{
+  "version": "0.1.0",
+  "scopes": {
+    "all": {
+      "en": "Every business",
+      "ar": "كل منشأة"
+    },
+    "website": {
+      "en": "You run a website or web app",
+      "ar": "لديك موقع أو تطبيق ويب"
+    },
+    "software": {
+      "en": "You build and ship software for others",
+      "ar": "تبني برمجيات وتسلّمها لغيرك"
+    },
+    "gov-contractor-jo": {
+      "en": "You work for a Jordanian government body",
+      "ar": "تعمل لصالح جهة حكومية أردنية"
+    },
+    "eu-product": {
+      "en": "You sell a software or hardware product in the EU",
+      "ar": "تبيع منتجاً برمجياً أو جهازاً في الاتحاد الأوروبي"
+    }
+  },
+  "areas": {
+    "govern": {
+      "en": "Govern",
+      "ar": "الحوكمة"
+    },
+    "identify": {
+      "en": "Identify",
+      "ar": "التعرّف"
+    },
+    "protect": {
+      "en": "Protect",
+      "ar": "الحماية"
+    },
+    "detect": {
+      "en": "Detect",
+      "ar": "الاكتشاف"
+    },
+    "respond": {
+      "en": "Respond",
+      "ar": "الاستجابة"
+    },
+    "recover": {
+      "en": "Recover",
+      "ar": "التعافي"
+    },
+    "web": {
+      "en": "Web applications",
+      "ar": "تطبيقات الويب"
+    },
+    "vuln": {
+      "en": "Vulnerability handling",
+      "ar": "التعامل مع الثغرات"
+    },
+    "gov-data": {
+      "en": "Government information (Jordan)",
+      "ar": "المعلومات الحكومية (الأردن)"
+    }
+  },
+  "items": [
+    {
+      "id": "GOV-01",
+      "area": "govern",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "A named person is responsible for security",
+        "ar": "شخص مسمّى مسؤول عن الأمن السيبراني"
+      },
+      "do": {
+        "en": "Name one person who owns security decisions and one deputy. Write their roles in the information security policy.",
+        "ar": "سمِّ شخصاً واحداً يملك قرارات الأمن ونائباً له، واكتب دوريهما في سياسة أمن المعلومات."
+      },
+      "evidence": {
+        "en": "The signed information security policy with the two names or roles.",
+        "ar": "سياسة أمن المعلومات موقّعة وفيها الاسمان أو الدوران."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "GV.RR-02",
+          "GV.RR-01"
+        ],
+        "nca-ecc-2024": [
+          "1-2",
+          "1-4"
+        ],
+        "jo-ncf": [
+          "Foundational Capabilities"
+        ]
+      }
+    },
+    {
+      "id": "GOV-02",
+      "area": "govern",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Legal, regulatory and contract requirements are listed",
+        "ar": "المتطلبات القانونية والتنظيمية والتعاقدية مدوّنة"
+      },
+      "do": {
+        "en": "List which laws, regulations and client contracts set security duties for you (for example the Jordanian contractor controls, the NCA guidelines, the EU CRA, data protection law). Review the list when you sign a new kind of contract.",
+        "ar": "دوّن القوانين والأنظمة وعقود العملاء التي تفرض عليك واجبات أمنية (مثل ضوابط الجهات المتعاقدة في الأردن، وإرشادات الهيئة الوطنية للأمن السيبراني، وقانون المرونة السيبرانية الأوروبي، وقانون حماية البيانات). وراجع القائمة عند توقيع نوع جديد من العقود."
+      },
+      "evidence": {
+        "en": "A dated list of requirements, with the contract or law each one comes from.",
+        "ar": "قائمة مؤرخة بالمتطلبات، مع العقد أو القانون الذي جاء منه كل متطلب."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "GV.OC-03"
+        ],
+        "nca-ecc-2024": [
+          "1-7"
+        ],
+        "jo-ncsc-ctr-2023": [
+          "6b-1"
+        ],
+        "jo-ncf": [
+          "Security in National Cyber Responsibility"
+        ]
+      }
+    },
+    {
+      "id": "GOV-03",
+      "area": "govern",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Short security policies are approved and shared with staff",
+        "ar": "سياسات أمنية مختصرة معتمدة ومعمَّمة على الموظفين"
+      },
+      "do": {
+        "en": "Approve a short information security policy (passwords and multi-factor authentication, devices, updates, backups, acceptable use, suppliers) and give it to every employee and contractor.",
+        "ar": "اعتمد سياسة مختصرة لأمن المعلومات (كلمات المرور والتحقق من الهوية متعدد العناصر، والأجهزة، والتحديثات، والنسخ الاحتياطي، والاستخدام المقبول، والموردون)، وسلّمها لكل موظف ومتعاقد."
+      },
+      "evidence": {
+        "en": "The approved policy and a record of who received it and when.",
+        "ar": "السياسة المعتمدة وسجل بمن استلمها ومتى."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "GV.PO-01",
+          "ID.IM-04"
+        ],
+        "nca-ecc-2024": [
+          "1-3"
+        ],
+        "nca-cgesp-2019": [
+          "6-1"
+        ],
+        "jo-ncf": [
+          "Foundational Capabilities"
+        ]
+      }
+    },
+    {
+      "id": "GOV-04",
+      "area": "govern",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Suppliers are checked and contracts include security terms",
+        "ar": "يُفحص الموردون وتتضمن العقود بنوداً أمنية"
+      },
+      "do": {
+        "en": "Before you rely on a supplier (hosting, email, payment, freelancer), check how they protect your data. Put confidentiality and security terms in the contract.",
+        "ar": "قبل الاعتماد على مورد (استضافة، بريد، دفع، عامل مستقل)، تحقق من طريقة حمايته لبياناتك، وضع بنود السرية والأمن في العقد."
+      },
+      "evidence": {
+        "en": "A supplier list with the date each was reviewed, and the signed contracts or terms.",
+        "ar": "قائمة الموردين مع تاريخ مراجعة كل منهم، والعقود أو الشروط الموقّعة."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "GV.SC-06",
+          "GV.SC-05"
+        ],
+        "cis-v8.1": [
+          "15"
+        ],
+        "nca-ecc-2024": [
+          "4-1",
+          "4-2"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    },
+    {
+      "id": "GOV-05",
+      "area": "govern",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Risks are written down and reviewed at least once a year",
+        "ar": "المخاطر مدوّنة وتُراجع مرة في السنة على الأقل"
+      },
+      "do": {
+        "en": "Keep a simple risk register: what could go wrong, how bad it would be, what you do about it. Review it and this checklist at least once a year and after any incident.",
+        "ar": "احتفظ بسجل مخاطر بسيط: ما الذي قد يحدث، ومدى ضرره، وما الذي تفعله حياله. وراجعه مع هذه القائمة مرة في السنة على الأقل وبعد أي حادث."
+      },
+      "evidence": {
+        "en": "The risk register with the date of the last review.",
+        "ar": "سجل المخاطر مع تاريخ آخر مراجعة."
+      },
+      "auto": [],
+      "docs": [],
+      "maps": {
+        "nist-csf-2.0": [
+          "GV.RM-03",
+          "ID.RA-05",
+          "ID.IM-01"
+        ],
+        "nca-ecc-2024": [
+          "1-5",
+          "1-8"
+        ],
+        "jo-ncf": [
+          "Security in Architecture & Portfolio"
+        ]
+      }
+    },
+    {
+      "id": "IDN-01",
+      "area": "identify",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "An inventory of devices, software, services and accounts is kept",
+        "ar": "جرد محدَّث للأجهزة والبرمجيات والخدمات والحسابات"
+      },
+      "do": {
+        "en": "List every laptop, phone, server, software licence, online service and admin account the business uses, with its owner and whether multi-factor authentication is on.",
+        "ar": "اجرد كل حاسوب وهاتف وخادم وترخيص برمجي وخدمة إلكترونية وحساب إدارة تستعمله المنشأة، مع المسؤول عنه، وهل التحقق من الهوية متعدد العناصر مفعّل فيه."
+      },
+      "evidence": {
+        "en": "The asset inventory sheet with a recent update date.",
+        "ar": "جدول الجرد مع تاريخ تحديث قريب."
+      },
+      "auto": [],
+      "docs": [
+        "asset-inventory"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "ID.AM-01",
+          "ID.AM-02",
+          "ID.AM-04"
+        ],
+        "cis-v8.1": [
+          "1",
+          "2"
+        ],
+        "nca-ecc-2024": [
+          "2-1"
+        ],
+        "nca-cgesp-2019": [
+          "2-1"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "IDN-02",
+      "area": "identify",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Sensitive data is known and labelled",
+        "ar": "البيانات الحساسة معروفة ومصنَّفة"
+      },
+      "do": {
+        "en": "Write down which data is sensitive (customer, payment, health, government) and where it is stored. Keep it only where needed.",
+        "ar": "دوّن البيانات الحساسة (بيانات العملاء والدفع والصحة والبيانات الحكومية) وأماكن حفظها، ولا تحفظها إلا حيث تلزم."
+      },
+      "evidence": {
+        "en": "The inventory sheet with a column for sensitive data.",
+        "ar": "جدول الجرد وفيه عمود للبيانات الحساسة."
+      },
+      "auto": [],
+      "docs": [
+        "asset-inventory"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "ID.AM-07"
+        ],
+        "cis-v8.1": [
+          "3"
+        ],
+        "nca-ecc-2024": [
+          "2-7"
+        ],
+        "jo-ncf": [
+          "Foundational Capabilities"
+        ]
+      }
+    },
+    {
+      "id": "PRT-01",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Multi-factor authentication is on for important accounts",
+        "ar": "التحقق من الهوية متعدد العناصر مفعّل في الحسابات المهمة"
+      },
+      "do": {
+        "en": "Turn on multi-factor authentication for email, banking, hosting, domain registrar, website admin, social media, accounting and the password manager. Start with the accounts that reach the most sensitive data.",
+        "ar": "فعّل التحقق من الهوية متعدد العناصر في البريد والبنك والاستضافة ومسجّل النطاق ولوحة إدارة الموقع ووسائل التواصل والمحاسبة ومدير كلمات المرور. وابدأ بالحسابات التي تصل إلى أكثر البيانات حساسية."
+      },
+      "evidence": {
+        "en": "The inventory sheet showing multi-factor authentication per account, checked on a stated date.",
+        "ar": "جدول الجرد يبين حالة التحقق من الهوية متعدد العناصر لكل حساب، مع تاريخ الفحص."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy",
+        "asset-inventory"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.AA-03"
+        ],
+        "cis-v8.1": [
+          "6"
+        ],
+        "nca-ecc-2024": [
+          "2-2"
+        ],
+        "nca-cgesp-2019": [
+          "1-3"
+        ],
+        "asvs-5.0": [
+          "V6"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-02",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Passwords are unique and default passwords are changed",
+        "ar": "كلمات المرور فريدة، والكلمات الافتراضية مغيَّرة"
+      },
+      "do": {
+        "en": "Use a password manager so every account has its own long password. Change every default password on routers, cameras, printers and new systems before use.",
+        "ar": "استعمل مدير كلمات مرور كي يكون لكل حساب كلمة طويلة خاصة به، وغيّر كل كلمة مرور افتراضية في الموجّهات والكاميرات والطابعات والأنظمة الجديدة قبل استعمالها."
+      },
+      "evidence": {
+        "en": "The policy requiring a password manager, and a dated note that default passwords were changed on each device.",
+        "ar": "السياسة التي تفرض مدير كلمات المرور، وملاحظة مؤرخة بتغيير الكلمات الافتراضية في كل جهاز."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.AA-01",
+          "PR.AA-03"
+        ],
+        "cis-v8.1": [
+          "4",
+          "5"
+        ],
+        "nca-ecc-2024": [
+          "2-2"
+        ],
+        "nca-cgesp-2019": [
+          "1-1",
+          "1-2"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-03",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Access is limited to what each person needs",
+        "ar": "الصلاحيات محصورة بما يحتاجه كل شخص"
+      },
+      "do": {
+        "en": "Give each person only the access their work needs. Keep admin accounts few, separate from daily accounts, and review who has access every few months.",
+        "ar": "امنح كل شخص الصلاحيات التي يحتاجها عمله فقط، وقلّل حسابات الإدارة وافصلها عن الحسابات اليومية، وراجع من يملك الصلاحيات كل بضعة أشهر."
+      },
+      "evidence": {
+        "en": "A dated access review: accounts, their rights, and what was removed.",
+        "ar": "مراجعة مؤرخة للصلاحيات: الحسابات وصلاحياتها وما أُزيل منها."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.AA-05"
+        ],
+        "cis-v8.1": [
+          "5",
+          "6"
+        ],
+        "nca-ecc-2024": [
+          "2-2"
+        ],
+        "nca-cgesp-2019": [
+          "2-2"
+        ],
+        "asvs-5.0": [
+          "V8"
+        ],
+        "jo-ncsc-ctr-2023": [
+          "6b-4"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-04",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Access is removed and devices returned when people leave",
+        "ar": "تُلغى الصلاحيات وتُستعاد الأجهزة عند مغادرة الأشخاص"
+      },
+      "do": {
+        "en": "When an employee, freelancer or client contract ends, disable their accounts the same day and collect laptops, drives and keys.",
+        "ar": "عند انتهاء عمل موظف أو مستقل أو عقد مع عميل، عطّل حساباته في اليوم نفسه، واستعد الحواسيب ووسائط التخزين والمفاتيح."
+      },
+      "evidence": {
+        "en": "A leaver checklist signed for each person who left.",
+        "ar": "قائمة مغادرة موقّعة لكل شخص غادر."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.AA-05"
+        ],
+        "cis-v8.1": [
+          "5",
+          "6"
+        ],
+        "nca-ecc-2024": [
+          "1-9",
+          "2-2"
+        ],
+        "jo-ncsc-ctr-2023": [
+          "6b-7"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-05",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Software updates are applied automatically",
+        "ar": "تحديثات البرمجيات تُثبَّت تلقائياً"
+      },
+      "do": {
+        "en": "Turn on automatic updates for operating systems, browsers, apps and website plugins. Replace software that no longer gets security updates.",
+        "ar": "فعّل التحديث التلقائي لأنظمة التشغيل والمتصفحات والتطبيقات وإضافات المواقع، واستبدل البرمجيات التي توقفت تحديثاتها الأمنية."
+      },
+      "evidence": {
+        "en": "Screenshots or a dated note per device, and for code projects a dependency update tool configuration.",
+        "ar": "لقطات شاشة أو ملاحظة مؤرخة لكل جهاز، وفي مشاريع البرمجة إعدادات أداة تحديث الاعتماديات."
+      },
+      "auto": [
+        "dependency-updates"
+      ],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.PS-02"
+        ],
+        "cis-v8.1": [
+          "7"
+        ],
+        "nca-ecc-2024": [
+          "2-10"
+        ],
+        "nca-cgesp-2019": [
+          "2-4"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-06",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Anti-malware runs on every device",
+        "ar": "برنامج مكافحة البرمجيات الخبيثة يعمل على كل جهاز"
+      },
+      "do": {
+        "en": "Keep anti-malware on and updated on every computer, server and phone that is used for work.",
+        "ar": "أبقِ برنامج مكافحة البرمجيات الخبيثة مفعّلاً ومحدَّثاً على كل حاسوب وخادم وهاتف يُستعمل في العمل."
+      },
+      "evidence": {
+        "en": "The inventory sheet with an anti-malware column, checked on a stated date.",
+        "ar": "جدول الجرد وفيه عمود لمكافحة البرمجيات الخبيثة، مع تاريخ الفحص."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy",
+        "asset-inventory"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "DE.CM-09"
+        ],
+        "cis-v8.1": [
+          "10"
+        ],
+        "nca-ecc-2024": [
+          "2-3"
+        ],
+        "nca-cgesp-2019": [
+          "2-3"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-07",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Laptops and phones are encrypted",
+        "ar": "الحواسيب المحمولة والهواتف مشفَّرة"
+      },
+      "do": {
+        "en": "Turn on full-disk encryption on laptops and a screen lock on phones and tablets, and make sure a lost device can be wiped remotely.",
+        "ar": "فعّل تشفير القرص كاملاً في الحواسيب المحمولة، وقفل الشاشة في الهواتف والأجهزة اللوحية، وتأكد من إمكانية مسح الجهاز المفقود عن بُعد."
+      },
+      "evidence": {
+        "en": "The inventory sheet with an encryption column, checked on a stated date.",
+        "ar": "جدول الجرد وفيه عمود للتشفير، مع تاريخ الفحص."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy",
+        "asset-inventory"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.DS-01"
+        ],
+        "cis-v8.1": [
+          "3"
+        ],
+        "nca-ecc-2024": [
+          "2-6",
+          "2-8"
+        ],
+        "nca-cgesp-2019": [
+          "3-2"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-08",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Email is protected against spoofing and spam",
+        "ar": "البريد الإلكتروني محمي من الانتحال والرسائل المزعجة"
+      },
+      "do": {
+        "en": "Publish SPF, DKIM and DMARC records for your domain and keep a spam and malware filter on mailboxes. The website-health-check tool can check the records live.",
+        "ar": "انشر سجلات SPF وDKIM وDMARC لنطاقك، وأبقِ تصفية الرسائل المزعجة والخبيثة مفعّلة في صناديق البريد. ويمكن لأداة website-health-check فحص السجلات مباشرة."
+      },
+      "evidence": {
+        "en": "A dated DNS check result for the three records.",
+        "ar": "نتيجة فحص مؤرخة لسجلات DNS الثلاثة."
+      },
+      "auto": [],
+      "docs": [],
+      "maps": {
+        "cis-v8.1": [
+          "9"
+        ],
+        "nca-ecc-2024": [
+          "2-4"
+        ],
+        "nca-cgesp-2019": [
+          "7-2"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "PRT-09",
+      "area": "protect",
+      "scope": [
+        "software",
+        "website"
+      ],
+      "title": {
+        "en": "Secrets are kept out of code repositories",
+        "ar": "الأسرار خارج مستودعات الشيفرة"
+      },
+      "do": {
+        "en": "Keep passwords, API keys and private keys out of source code. List .env and key files in .gitignore, and rotate any secret that was ever committed.",
+        "ar": "أبعد كلمات المرور ومفاتيح الواجهات البرمجية والمفاتيح الخاصة عن الشيفرة المصدرية، وأدرج ملفات .env والمفاتيح في .gitignore، وغيّر أي سر سبق أن أُودع في المستودع."
+      },
+      "evidence": {
+        "en": "The .gitignore rules, and no tracked files named like secrets.",
+        "ar": "قواعد .gitignore، وعدم وجود ملفات متتبَّعة بأسماء تشبه الأسرار."
+      },
+      "auto": [
+        "gitignore-secrets",
+        "tracked-secret-names"
+      ],
+      "docs": [],
+      "maps": {
+        "cis-v8.1": [
+          "3",
+          "16"
+        ],
+        "asvs-5.0": [
+          "V13"
+        ],
+        "nca-ecc-2024": [
+          "2-7"
+        ],
+        "jo-ncf": [
+          "Security in Development"
+        ]
+      }
+    },
+    {
+      "id": "PRT-10",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Staff know how to spot and report attacks",
+        "ar": "الموظفون يعرفون كيف يكتشفون الهجمات ويبلّغون عنها"
+      },
+      "do": {
+        "en": "Train every person at least once a year on phishing, safe use of devices and how to report something suspicious, and keep a record.",
+        "ar": "درّب كل شخص مرة في السنة على الأقل على التصيّد والاستعمال الآمن للأجهزة وطريقة الإبلاغ عن أي أمر مريب، واحتفظ بسجل لذلك."
+      },
+      "evidence": {
+        "en": "A training record with names and dates.",
+        "ar": "سجل تدريب بالأسماء والتواريخ."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.AT-01",
+          "PR.AT-02"
+        ],
+        "cis-v8.1": [
+          "14"
+        ],
+        "nca-ecc-2024": [
+          "1-10"
+        ],
+        "nca-cgesp-2019": [
+          "6-2"
+        ],
+        "jo-ncf": [
+          "Foundational Capabilities"
+        ]
+      }
+    },
+    {
+      "id": "PRT-11",
+      "area": "protect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Unneeded services are off and the network has a firewall",
+        "ar": "الخدمات غير اللازمة معطلة والشبكة خلف جدار حماية"
+      },
+      "do": {
+        "en": "Switch off services and ports you do not use, keep the router firewall on, and keep guest Wi-Fi apart from work devices.",
+        "ar": "عطّل الخدمات والمنافذ غير المستعملة، وأبقِ جدار الحماية في الموجّه مفعّلاً، وافصل شبكة الضيوف اللاسلكية عن أجهزة العمل."
+      },
+      "evidence": {
+        "en": "A dated note of the router and server settings.",
+        "ar": "ملاحظة مؤرخة بإعدادات الموجّه والخوادم."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "cis-v8.1": [
+          "4",
+          "12"
+        ],
+        "nca-ecc-2024": [
+          "2-3",
+          "2-5"
+        ],
+        "nca-cgesp-2019": [
+          "5-1",
+          "5-2",
+          "5-3"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "DET-01",
+      "area": "detect",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Logs of logins and admin actions are kept and looked at",
+        "ar": "سجلات الدخول وأعمال الإدارة محفوظة وتُراجع"
+      },
+      "do": {
+        "en": "Keep login and admin logs for email, hosting and the website, and look at them regularly. For Jordanian government work, keep network and security logs on servers inside Jordan for at least six months.",
+        "ar": "احتفظ بسجلات الدخول وأعمال الإدارة في البريد والاستضافة والموقع وراجعها بانتظام. وفي العمل مع جهة حكومية أردنية احفظ سجلات الشبكة وأنظمة الحماية على خوادم داخل المملكة ستة أشهر على الأقل."
+      },
+      "evidence": {
+        "en": "Log settings showing where logs go and how long they are kept, and a dated review note.",
+        "ar": "إعدادات السجلات تبين مكان حفظها ومدته، وملاحظة مراجعة مؤرخة."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "DE.CM-03",
+          "DE.AE-06",
+          "PR.PS-04"
+        ],
+        "cis-v8.1": [
+          "8"
+        ],
+        "nca-ecc-2024": [
+          "2-12"
+        ],
+        "nca-cgesp-2019": [
+          "7-3"
+        ],
+        "asvs-5.0": [
+          "V16"
+        ],
+        "jo-ncsc-ctr-2023": [
+          "6b-5",
+          "6b-6"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "RSP-01",
+      "area": "respond",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "There is a written incident response plan with contacts",
+        "ar": "خطة مكتوبة للاستجابة للحوادث مع جهات الاتصال"
+      },
+      "do": {
+        "en": "Write who leads the response, who to call (technical help, lawyer, bank, insurer, clients, authorities), and the first steps to contain damage. Practise it once a year.",
+        "ar": "اكتب من يقود الاستجابة، ومن يُتصل به (الدعم الفني والمحامي والبنك والتأمين والعملاء والجهات الرسمية)، والخطوات الأولى لاحتواء الضرر، وتدرّب عليها مرة في السنة."
+      },
+      "evidence": {
+        "en": "The approved plan and the date of the last practice.",
+        "ar": "الخطة المعتمدة وتاريخ آخر تمرين."
+      },
+      "auto": [],
+      "docs": [
+        "incident"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "RS.MA-01",
+          "RS.AN-03",
+          "RS.MI-01",
+          "ID.IM-04"
+        ],
+        "cis-v8.1": [
+          "17"
+        ],
+        "nca-ecc-2024": [
+          "2-13"
+        ],
+        "nca-cgesp-2019": [
+          "6-4"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "RSP-02",
+      "area": "respond",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Reporting duties and deadlines are known in advance",
+        "ar": "واجبات الإبلاغ ومهلها معروفة مسبقاً"
+      },
+      "do": {
+        "en": "Write down whom you must tell about an incident and how fast: the Jordanian government body at once for its information; under the EU CRA an early warning within 24 hours for an actively exploited vulnerability; and what your data protection law and contracts say.",
+        "ar": "دوّن من يجب إبلاغه عن الحادث وخلال أي مدة: الجهة الحكومية الأردنية فوراً إن مسّ معلوماتها، وفي قانون المرونة السيبرانية الأوروبي إنذار مبكر خلال 24 ساعة عن الثغرة المستغلة فعلياً، وما يقوله قانون حماية البيانات وعقودك."
+      },
+      "evidence": {
+        "en": "The contact and deadline table in the incident response plan.",
+        "ar": "جدول جهات الإبلاغ والمهل في خطة الاستجابة للحوادث."
+      },
+      "auto": [],
+      "docs": [
+        "incident"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "RS.CO-02",
+          "RS.CO-03"
+        ],
+        "nca-ecc-2024": [
+          "2-13"
+        ],
+        "jo-ncsc-ctr-2023": [
+          "6b-9",
+          "6c-9"
+        ],
+        "eu-cra": [
+          "Art.14"
+        ],
+        "jo-ncf": [
+          "Security in National Cyber Responsibility"
+        ]
+      }
+    },
+    {
+      "id": "REC-01",
+      "area": "recover",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Backups are made, kept apart and tested",
+        "ar": "النسخ الاحتياطية تُؤخذ وتُحفظ منفصلة وتُختبر"
+      },
+      "do": {
+        "en": "Back up important data automatically, keep at least one copy offline or in a separate account, and test a restore at least every three months.",
+        "ar": "انسخ البيانات المهمة احتياطياً بشكل تلقائي، واحفظ نسخة واحدة على الأقل منفصلة عن الشبكة أو في حساب مستقل، واختبر الاسترجاع كل ثلاثة أشهر على الأقل."
+      },
+      "evidence": {
+        "en": "Backup settings and a dated record of the last successful restore test.",
+        "ar": "إعدادات النسخ الاحتياطي وسجل مؤرخ لآخر اختبار استرجاع ناجح."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "PR.DS-11",
+          "RC.RP-03"
+        ],
+        "cis-v8.1": [
+          "11"
+        ],
+        "nca-ecc-2024": [
+          "2-9"
+        ],
+        "nca-cgesp-2019": [
+          "3-1",
+          "7-1"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "REC-02",
+      "area": "recover",
+      "scope": [
+        "all"
+      ],
+      "title": {
+        "en": "Each incident ends with a written lessons-learned report",
+        "ar": "كل حادث ينتهي بتقرير مكتوب بالدروس المستفادة"
+      },
+      "do": {
+        "en": "After an incident, write what happened, what was done, how it was restored and what changes now. Check backups are clean before restoring from them.",
+        "ar": "بعد الحادث اكتب ما حدث وما اتُّخذ من إجراءات وكيف استُعيد العمل وما الذي سيتغير، وتأكد من سلامة النسخ الاحتياطية قبل الاسترجاع منها."
+      },
+      "evidence": {
+        "en": "Incident reports, or a note that no incident happened in the period.",
+        "ar": "تقارير الحوادث، أو ملاحظة بعدم وقوع حوادث في الفترة."
+      },
+      "auto": [],
+      "docs": [
+        "incident"
+      ],
+      "maps": {
+        "nist-csf-2.0": [
+          "RC.RP-06",
+          "RC.RP-03",
+          "RC.RP-02"
+        ],
+        "nca-ecc-2024": [
+          "2-13"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "WEB-01",
+      "area": "web",
+      "scope": [
+        "website"
+      ],
+      "title": {
+        "en": "The website uses HTTPS everywhere",
+        "ar": "الموقع يستعمل HTTPS في كل صفحاته"
+      },
+      "do": {
+        "en": "Serve every page over HTTPS with a valid certificate and redirect HTTP to HTTPS. The website-health-check tool can check the certificate live.",
+        "ar": "قدّم كل الصفحات عبر HTTPS بشهادة صالحة، وحوّل HTTP إلى HTTPS. ويمكن لأداة website-health-check فحص الشهادة مباشرة."
+      },
+      "evidence": {
+        "en": "A dated certificate check result.",
+        "ar": "نتيجة فحص مؤرخة للشهادة."
+      },
+      "auto": [],
+      "docs": [],
+      "maps": {
+        "asvs-5.0": [
+          "V12"
+        ],
+        "nca-ecc-2024": [
+          "2-8",
+          "2-15"
+        ],
+        "nca-cgesp-2019": [
+          "2-7"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    },
+    {
+      "id": "WEB-02",
+      "area": "web",
+      "scope": [
+        "website",
+        "software"
+      ],
+      "title": {
+        "en": "Web applications are checked against ASVS Level 1",
+        "ar": "تطبيقات الويب مفحوصة وفق المستوى الأول من ASVS"
+      },
+      "do": {
+        "en": "Go through the ASVS Level 1 requirements for input handling, front-end security, authentication, sessions and authorisation, and record which ones pass.",
+        "ar": "راجع متطلبات المستوى الأول من ASVS في معالجة المدخلات وأمن الواجهة والمصادقة والجلسات والتفويض، وسجّل ما يتحقق منها."
+      },
+      "evidence": {
+        "en": "A dated ASVS Level 1 worksheet for each application.",
+        "ar": "ورقة عمل مؤرخة لمتطلبات المستوى الأول لكل تطبيق."
+      },
+      "auto": [],
+      "docs": [],
+      "maps": {
+        "asvs-5.0": [
+          "V1",
+          "V2",
+          "V3",
+          "V6",
+          "V7",
+          "V8"
+        ],
+        "cis-v8.1": [
+          "16"
+        ],
+        "nca-ecc-2024": [
+          "2-15"
+        ],
+        "jo-ncf": [
+          "Security in Development"
+        ]
+      }
+    },
+    {
+      "id": "WEB-03",
+      "area": "web",
+      "scope": [
+        "website",
+        "software"
+      ],
+      "title": {
+        "en": "Production configuration is hardened",
+        "ar": "إعدادات بيئة التشغيل محصَّنة"
+      },
+      "do": {
+        "en": "Turn off debug mode and detailed error pages in production, remove sample and backup files from the web root, and set security headers.",
+        "ar": "عطّل وضع التصحيح وصفحات الأخطاء المفصّلة في بيئة التشغيل، واحذف الملفات التجريبية والاحتياطية من مجلد الموقع، واضبط ترويسات الأمن."
+      },
+      "evidence": {
+        "en": "A dated configuration review for each application.",
+        "ar": "مراجعة مؤرخة للإعدادات لكل تطبيق."
+      },
+      "auto": [],
+      "docs": [],
+      "maps": {
+        "asvs-5.0": [
+          "V13",
+          "V3"
+        ],
+        "cis-v8.1": [
+          "4"
+        ],
+        "nca-ecc-2024": [
+          "2-3",
+          "2-15"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    },
+    {
+      "id": "VUL-01",
+      "area": "vuln",
+      "scope": [
+        "website",
+        "software",
+        "eu-product"
+      ],
+      "title": {
+        "en": "A valid security.txt is published",
+        "ar": "ملف security.txt صالح ومنشور"
+      },
+      "do": {
+        "en": "Publish /.well-known/security.txt with a monitored contact and an Expires date less than a year ahead, and renew it before it expires.",
+        "ar": "انشر الملف ‎/.well-known/security.txt مع جهة اتصال مراقَبة وتاريخ انتهاء أقل من سنة، وجدّده قبل انتهائه."
+      },
+      "evidence": {
+        "en": "The security.txt file in the project or site folder, valid and not expired.",
+        "ar": "ملف security.txt في مجلد المشروع أو الموقع، صالحاً وغير منتهٍ."
+      },
+      "auto": [
+        "security-txt"
+      ],
+      "docs": [
+        "security-txt"
+      ],
+      "maps": {
+        "eu-cra": [
+          "I-II(6)",
+          "Art.13(17)"
+        ],
+        "nca-ecc-2024": [
+          "2-10"
+        ],
+        "jo-ncf": [
+          "Security in National Cyber Responsibility"
+        ],
+        "nist-csf-2.0": [
+          "ID.RA-08"
+        ]
+      }
+    },
+    {
+      "id": "VUL-02",
+      "area": "vuln",
+      "scope": [
+        "website",
+        "software",
+        "eu-product"
+      ],
+      "title": {
+        "en": "A vulnerability disclosure policy is published",
+        "ar": "سياسة الإفصاح عن الثغرات منشورة"
+      },
+      "do": {
+        "en": "Publish how people can report a vulnerability, what they can expect and in what time, and what testing is not allowed. In code repositories add a SECURITY.md that points to it.",
+        "ar": "انشر طريقة الإبلاغ عن الثغرات، وما يمكن للمبلّغ أن يتوقعه وفي أي مدة، وما لا يُسمح به من اختبارات. وأضف في مستودعات الشيفرة ملف SECURITY.md يشير إليها."
+      },
+      "evidence": {
+        "en": "SECURITY.md in the repository, and the published policy page.",
+        "ar": "ملف SECURITY.md في المستودع، وصفحة السياسة المنشورة."
+      },
+      "auto": [
+        "security-md"
+      ],
+      "docs": [
+        "security-md",
+        "vdp",
+        "report-form"
+      ],
+      "maps": {
+        "eu-cra": [
+          "I-II(5)",
+          "I-II(6)"
+        ],
+        "cis-v8.1": [
+          "16"
+        ],
+        "nca-ecc-2024": [
+          "2-10"
+        ],
+        "jo-ncf": [
+          "Security in National Cyber Responsibility"
+        ],
+        "nist-csf-2.0": [
+          "ID.RA-08"
+        ]
+      }
+    },
+    {
+      "id": "VUL-03",
+      "area": "vuln",
+      "scope": [
+        "software",
+        "eu-product"
+      ],
+      "title": {
+        "en": "An SBOM is produced for each release",
+        "ar": "قائمة مكونات برمجية (SBOM) تُنتَج مع كل إصدار"
+      },
+      "do": {
+        "en": "Generate a machine-readable software bill of materials (CycloneDX or SPDX) that lists at least the direct dependencies, and keep it with each release.",
+        "ar": "أنتج قائمة مكونات برمجية مقروءة آلياً (CycloneDX أو SPDX) تضم على الأقل الاعتماديات المباشرة، واحفظها مع كل إصدار."
+      },
+      "evidence": {
+        "en": "An SBOM file in the project or release folder.",
+        "ar": "ملف SBOM في مجلد المشروع أو الإصدار."
+      },
+      "auto": [
+        "sbom"
+      ],
+      "docs": [],
+      "maps": {
+        "eu-cra": [
+          "I-II(1)"
+        ],
+        "nist-csf-2.0": [
+          "ID.AM-02"
+        ],
+        "cis-v8.1": [
+          "2"
+        ],
+        "jo-ncf": [
+          "Security in Development"
+        ]
+      }
+    },
+    {
+      "id": "VUL-04",
+      "area": "vuln",
+      "scope": [
+        "software",
+        "website"
+      ],
+      "title": {
+        "en": "Dependencies are pinned and checked",
+        "ar": "الاعتماديات مثبَّتة الإصدارات ومفحوصة"
+      },
+      "do": {
+        "en": "Commit the lockfile so builds use known versions, and check new dependencies before adding them. The dependency-checker tool checks that packages exist and are not look-alikes.",
+        "ar": "أودع ملف القفل (lockfile) كي تستعمل البناءات إصدارات معروفة، وافحص كل اعتمادية جديدة قبل إضافتها. وتفحص أداة dependency-checker أن الحزم موجودة وليست أسماء شبيهة."
+      },
+      "evidence": {
+        "en": "A lockfile next to each package manifest.",
+        "ar": "ملف قفل بجانب كل ملف تعريف حزم."
+      },
+      "auto": [
+        "lockfile"
+      ],
+      "docs": [],
+      "maps": {
+        "eu-cra": [
+          "I-II(1)",
+          "I-II(2)"
+        ],
+        "cis-v8.1": [
+          "2",
+          "16"
+        ],
+        "nca-ecc-2024": [
+          "2-10"
+        ],
+        "jo-ncf": [
+          "Security in Development"
+        ]
+      }
+    },
+    {
+      "id": "VUL-05",
+      "area": "vuln",
+      "scope": [
+        "software",
+        "website",
+        "eu-product"
+      ],
+      "title": {
+        "en": "Vulnerabilities are fixed without delay and systems are tested",
+        "ar": "الثغرات تُعالج دون تأخير والأنظمة تُختبر"
+      },
+      "do": {
+        "en": "Track every reported or found vulnerability until it is fixed, scan or test your systems regularly, and fix serious issues first.",
+        "ar": "تابع كل ثغرة مبلَّغ عنها أو مكتشفة حتى تُعالج، وافحص أنظمتك أو اختبرها بانتظام، وابدأ بالمشكلات الخطيرة."
+      },
+      "evidence": {
+        "en": "A vulnerability log with dates found and fixed, and dated scan or test reports.",
+        "ar": "سجل ثغرات بتواريخ الاكتشاف والمعالجة، وتقارير فحص أو اختبار مؤرخة."
+      },
+      "auto": [],
+      "docs": [
+        "vdp"
+      ],
+      "maps": {
+        "eu-cra": [
+          "I-II(2)",
+          "I-II(3)"
+        ],
+        "nist-csf-2.0": [
+          "ID.RA-01"
+        ],
+        "cis-v8.1": [
+          "7"
+        ],
+        "nca-ecc-2024": [
+          "2-10",
+          "2-11"
+        ],
+        "nca-cgesp-2019": [
+          "5-4"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "VUL-06",
+      "area": "vuln",
+      "scope": [
+        "software",
+        "eu-product"
+      ],
+      "title": {
+        "en": "Fixed vulnerabilities are announced and updates are free",
+        "ar": "يُعلن عن الثغرات المعالجة والتحديثات مجانية"
+      },
+      "do": {
+        "en": "When a fix ships, publish a security advisory (affected and fixed versions, what to do) and give the update free of charge through a safe channel.",
+        "ar": "عند صدور الإصلاح انشر نشرة أمنية (الإصدارات المتأثرة والمصلَّحة وما على المستخدم فعله)، وقدّم التحديث مجاناً عبر قناة آمنة."
+      },
+      "evidence": {
+        "en": "The public index of advisories, or a note that none was needed in the period.",
+        "ar": "الفهرس العام للنشرات الأمنية، أو ملاحظة بعدم الحاجة إليها في الفترة."
+      },
+      "auto": [],
+      "docs": [
+        "advisory"
+      ],
+      "maps": {
+        "eu-cra": [
+          "I-II(4)",
+          "I-II(7)",
+          "I-II(8)"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    },
+    {
+      "id": "GOVD-01",
+      "area": "gov-data",
+      "scope": [
+        "gov-contractor-jo"
+      ],
+      "title": {
+        "en": "Government information is kept confidential and encrypted",
+        "ar": "المعلومات الحكومية سرية ومشفَّرة"
+      },
+      "do": {
+        "en": "Keep government information confidential, manage its security, and encrypt it when stored and when exchanged with the government body.",
+        "ar": "حافظ على سرية المعلومات الحكومية وطبّق إدارة لأمنها، وشفّرها عند التخزين وعند تبادلها مع الجهة الحكومية."
+      },
+      "evidence": {
+        "en": "Encryption settings for storage and transfer, and the signed confidentiality agreement.",
+        "ar": "إعدادات التشفير للتخزين والنقل، واتفاقية عدم الإفصاح الموقّعة."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "jo-ncsc-ctr-2023": [
+          "6b-2"
+        ],
+        "nist-csf-2.0": [
+          "PR.DS-01"
+        ],
+        "nca-ecc-2024": [
+          "2-7",
+          "2-8"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    },
+    {
+      "id": "GOVD-02",
+      "area": "gov-data",
+      "scope": [
+        "gov-contractor-jo"
+      ],
+      "title": {
+        "en": "Government information stays where it is allowed to be",
+        "ar": "المعلومات الحكومية تبقى حيث يُسمح بحفظها"
+      },
+      "do": {
+        "en": "Do not process, store or send government information to any other party, in or outside Jordan, without the government body's approval; outside Jordan also needs the NCSC's approval. Check where your cloud and email services store data.",
+        "ar": "لا تعالج المعلومات الحكومية ولا تخزّنها ولا ترسلها إلى أي جهة أخرى داخل المملكة أو خارجها دون موافقة الجهة الحكومية، ويلزم لخارج المملكة موافقة المركز الوطني للأمن السيبراني أيضاً. وتحقق من مكان حفظ البيانات في خدمات السحابة والبريد."
+      },
+      "evidence": {
+        "en": "A list of where government information is stored, with the approvals.",
+        "ar": "قائمة بأماكن حفظ المعلومات الحكومية، مع الموافقات."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "jo-ncsc-ctr-2023": [
+          "6b-3"
+        ],
+        "nca-ecc-2024": [
+          "4-2"
+        ],
+        "jo-ncf": [
+          "Security in National Cyber Responsibility"
+        ]
+      }
+    },
+    {
+      "id": "GOVD-03",
+      "area": "gov-data",
+      "scope": [
+        "gov-contractor-jo"
+      ],
+      "title": {
+        "en": "Government information is returned or destroyed at the end, with a record",
+        "ar": "المعلومات الحكومية تُعاد أو تُتلف عند الانتهاء مع سجل"
+      },
+      "do": {
+        "en": "At the end of the work, hand back devices and media, and delete and destroy government information as the government body instructs, keeping a record of the destruction.",
+        "ar": "عند انتهاء العمل سلّم الأجهزة ووسائط التخزين، واحذف المعلومات الحكومية وأتلفها حسب تعليمات الجهة الحكومية وتحت رقابتها، واحتفظ بسجل للإتلاف."
+      },
+      "evidence": {
+        "en": "The signed hand-over and destruction record.",
+        "ar": "محضر التسليم والإتلاف الموقّع."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "jo-ncsc-ctr-2023": [
+          "6b-7",
+          "6b-8"
+        ],
+        "nist-csf-2.0": [
+          "PR.DS-01"
+        ],
+        "jo-ncf": [
+          "Security in Operations"
+        ]
+      }
+    },
+    {
+      "id": "GOVD-04",
+      "area": "gov-data",
+      "scope": [
+        "gov-contractor-jo"
+      ],
+      "title": {
+        "en": "Subcontractors on government work are allowed by contract and bound by the same rules",
+        "ar": "المتعاقدون من الباطن في العمل الحكومي مسموح بهم في العقد وملزَمون بالقواعد نفسها"
+      },
+      "do": {
+        "en": "Use a third party only if the contract with the government body allows it. Share only what is needed, sign a confidentiality agreement and service levels with them, and make them report any breach to you at once.",
+        "ar": "لا تتعاقد مع طرف ثالث إلا إذا سمح العقد مع الجهة الحكومية بذلك، ولا تشارك معه إلا ما يلزم، ووقّع معه اتفاقية عدم إفصاح واتفاقية مستوى خدمة، وألزمه بإبلاغك فوراً عن أي اختراق."
+      },
+      "evidence": {
+        "en": "The clause in the government contract, and the signed third-party agreements.",
+        "ar": "البند في العقد الحكومي، واتفاقيات الطرف الثالث الموقّعة."
+      },
+      "auto": [],
+      "docs": [
+        "infosec-policy"
+      ],
+      "maps": {
+        "jo-ncsc-ctr-2023": [
+          "6c-1",
+          "6c-2",
+          "6c-3",
+          "6c-4",
+          "6c-5",
+          "6c-6",
+          "6c-7",
+          "6c-9"
+        ],
+        "nist-csf-2.0": [
+          "GV.SC-06"
+        ],
+        "cis-v8.1": [
+          "15"
+        ],
+        "nca-ecc-2024": [
+          "4-1"
+        ],
+        "jo-ncf": [
+          "Security in Delivery"
+        ]
+      }
+    }
+  ]
+}

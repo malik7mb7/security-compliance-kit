@@ -1,0 +1,18 @@
+{
+  "organisation": { "en": "Example Studio", "ar": "استوديو المثال" },
+  "website": "https://example.com",
+  "contact": {
+    "email": "security@example.com",
+    "url": "https://example.com/security/report"
+  },
+  "owner": { "en": "Managing director", "ar": "المدير العام" },
+  "deputy": { "en": "Lead developer", "ar": "كبير المطورين" },
+  "scope": {
+    "en": ["https://example.com and its subdomains", "The Example Studio mobile app"],
+    "ar": ["الموقع https://example.com ونطاقاته الفرعية", "تطبيق استوديو المثال للهواتف"]
+  },
+  "situation": ["website", "software"],
+  "timelines": { "ack": 5, "triage": 14, "update": 30, "fix": 90, "embargo": 90 },
+  "expiresDays": 180,
+  "languages": ["ar", "en"]
+}

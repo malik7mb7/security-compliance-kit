@@ -1,0 +1,37 @@
+{
+  "name": "security-compliance-kit",
+  "version": "0.1.0",
+  "description": "Bilingual Arabic and English security checklists, policy templates, security.txt and SBOM tools for small businesses, mapped to Jordan, Saudi, CIS, OWASP and NIST controls.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/security-compliance-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/security-compliance-kit.git"
+  },
+  "bin": {
+    "security-compliance-kit": "bin/security-compliance-kit.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/",
+    "templates/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": ["security", "security.txt", "sbom", "cyclonedx", "checklist", "arabic", "jordan", "nca", "cra"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "readme:check": "node scripts/readme-check.mjs README.md"
+  }
+}
